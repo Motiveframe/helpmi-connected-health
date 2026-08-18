@@ -208,3 +208,18 @@
   .medicine-fields { grid-template-columns: 1fr; }
   .remote-assignment, .remote-submit, .remote-doctor-action { align-items: stretch; flex-direction: column; }
 }
+
+@media (max-width: 430px) {
+  .standalone-header { padding-inline: 14px; }
+  .standalone-remote { padding-inline: 14px; }
+  .remote-entry-card { grid-template-columns: 1fr; padding: 18px; }
+  .remote-entry-card .btn { grid-column: 1; width: 100%; }
+  .telemedicine-booking { padding: 18px; }
+  .telemedicine-doctor { align-items: flex-start; flex-wrap: wrap; }
+  .care-task { grid-template-columns: 1fr; padding: 15px; }
+  .care-task > .btn, .care-task > .status-pill { grid-column: 1; width: 100%; }
+  .diagnostic-care-path { grid-template-columns: 1fr; }
+  .remote-case-alert { align-items: flex-start; flex-wrap: wrap; }
+  .remote-case-alert > div { min-width: 0; }
+  .remote-case-alert p, .remote-case-alert strong { overflow-wrap: anywhere; }
+}
