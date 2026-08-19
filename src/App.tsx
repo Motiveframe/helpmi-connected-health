@@ -22,7 +22,7 @@ function App() {
   const completeStartHere = () => { localStorage.setItem(START_HERE_KEY, 'seen'); setShowStartHere(false) }
   const startAsAarav = () => { completeStartHere(); enter('patient') }
   const startGuided = () => { completeStartHere(); dispatch({ type: 'START_GUIDED_DEMO' }); enter('patient') }
-  const demoNavigation = <RoleBar activeMode={screen === 'remote-care' ? 'remote-care' : screen === 'app' ? state.role : null} onRoleChange={enter} onRemoteCare={() => setScreen('remote-care')} onExit={() => setScreen(screen === 'entry' ? 'landing' : 'entry')} />
+  const demoNavigation = <RoleBar activeMode={screen === 'remote-care' ? 'remote-care' : screen === 'app' ? state.role : null} onRoleChange={enter} onRemoteCare={() => setScreen('remote-care')} onProduct={() => setScreen('landing')} />
   if (screen === 'landing') return <Landing onExplore={() => document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' })} onLaunch={() => setScreen('entry')} />
   if (screen === 'entry') return <div className="entry-page">{demoNavigation}<DemoEntry onEnter={enter} onGuided={startGuided} onStartAsAarav={startAsAarav} onExploreFreely={completeStartHere} showStartHere={showStartHere} hasProgress={Boolean(state.appointment || state.consents.length || state.orders.length)} /></div>
   if (screen === 'remote-care') return <div className="demo-app">{demoNavigation}<main className="workspace standalone-remote"><RemoteCareModule /></main></div>
