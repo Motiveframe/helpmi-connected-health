@@ -7,13 +7,14 @@ export function Logo({ light = false }: { light?: boolean }) {
   return <div className={`brand ${light ? 'brand-light' : ''}`}><span className="brand-mark"><HeartPulse size={18} /></span><span>HelpMI</span></div>
 }
 
-export function RoleBar({ onExit }: { onExit: () => void }) {
-  const { state, dispatch } = useDemo()
+export function RoleBar({ activeMode, onRoleChange, onRemoteCare, onExit }: { activeMode: Role | 'remote-care' | null; onRoleChange: (role: Role) => void; onRemoteCare: () => void; onExit: () => void }) {
+  const { dispatch } = useDemo()
   return <header className="rolebar">
     <Logo />
     <div className="demo-label"><span className="live-dot" /> Interactive Product Vision</div>
-    <div className="role-tabs" aria-label="Switch role">
-      {(Object.keys(roleMeta) as Role[]).map(role => <button key={role} className={state.role === role ? 'active' : ''} onClick={() => dispatch({ type: 'SWITCH_ROLE', role })}>{roleMeta[role].label}</button>)}
+    <div className="role-tabs" aria-label="Demo navigation">
+      {(Object.keys(roleMeta) as Role[]).map(role => <button key={role} className={activeMode === role ? 'active' : ''} aria-current={activeMode === role ? 'page' : undefined} onClick={() => onRoleChange(role)}><span>{roleMeta[role].label}</span></button>)}
+      <button className={`role-tab-remote ${activeMode === 'remote-care' ? 'active' : ''}`} aria-current={activeMode === 'remote-care' ? 'page' : undefined} onClick={onRemoteCare}><span>Remote Care</span><small>Separate scenario</small></button>
     </div>
     <button className="icon-button" aria-label="Reset demo" title="Reset Demo" onClick={() => { if (confirm('Reset all demo progress?')) dispatch({ type: 'RESET_DEMO' }) }}><RotateCcw size={18} /></button>
     <button className="icon-button mobile-hide" aria-label="Exit demo" title="Exit demo" onClick={onExit}><X size={19} /></button>

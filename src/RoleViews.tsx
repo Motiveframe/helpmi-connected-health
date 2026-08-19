@@ -7,6 +7,7 @@ import { roleMeta } from './uiMeta'
 import { AaravTelemedicine, EmergencyModule, FutureVision, IdentityModule, OCRModule, PatientDiagnosticsComplete, PatientRecordDocuments, PatientReports } from './PatientModules'
 import { CompletedOperations, DiagnosticAppointments, DiagnosticsDashboardComplete, ReportsOperations, SampleOperations, TestRequestsComplete } from './DiagnosticsModules'
 import { DoctorBookingApproval, DoctorPatientLookup, PatientApprovalRequest, PreVisitBrief } from './AccessWorkflow'
+import { JourneyNextStep } from './JourneyNextStep'
 
 const patientNav: PatientPage[] = ['Dashboard', 'Health Record', 'Doctors', 'Appointments', 'Diagnostics', 'Reports', 'Medications', 'Emergency', 'Telemedicine', 'Access & Consent', 'Identity', 'Future Vision', 'Profile']
 const doctorNav: DoctorPage[] = ['Dashboard', 'Appointments', 'Patients', 'Access Requests', 'Consultations', 'Prescriptions', 'Diagnostic Results', 'Follow-ups', 'Remote Care']
@@ -20,7 +21,7 @@ export function RoleApp() {
 }
 
 function Shell({ role, page, setPage, nav, children }: { role: Role; page: string; setPage: (p: never) => void; nav: string[]; children: React.ReactNode }) {
-  return <div className={`product-shell shell-${role}`}><aside className="sidebar"><div className="profile-block"><Avatar role={role} /><div><small>{roleMeta[role].label} view</small><strong>{roleMeta[role].name}</strong></div></div><nav>{nav.map(item => <button key={item} className={page === item ? 'active' : ''} onClick={() => setPage(item as never)}><NavIcon name={item} /><span>{role === 'patient' && item === 'Dashboard' ? 'Home' : item}</span></button>)}</nav><div className="sidebar-foot"><LockKeyhole size={15} /><span>Fictional demo data<br />Secure simulation</span></div></aside><main className="workspace">{children}</main></div>
+  return <div className={`product-shell shell-${role}`}><aside className="sidebar"><div className="profile-block"><Avatar role={role} /><div><small>{roleMeta[role].label} view</small><strong>{roleMeta[role].name}</strong></div></div><nav>{nav.map(item => <button key={item} className={page === item ? 'active' : ''} onClick={() => setPage(item as never)}><NavIcon name={item} /><span>{role === 'patient' && item === 'Dashboard' ? 'Home' : item}</span></button>)}</nav><div className="sidebar-foot"><LockKeyhole size={15} /><span>Fictional demo data<br />Secure simulation</span></div></aside><main className="workspace"><JourneyNextStep role={role} page={page} />{children}</main></div>
 }
 
 function NavIcon({ name }: { name: string }) { const Icon = name.includes('Diagnostic') || name === 'Reports' || name === 'Samples' ? FlaskConical : name.includes('Appointment') || name.includes('Follow') ? CalendarDays : name.includes('Patient') || name === 'Profile' ? UserRound : name.includes('Access') ? ShieldCheck : name.includes('Prescription') || name === 'Medications' ? Pill : name === 'Health Record' ? FileHeart : Activity; return <Icon size={18} /> }
